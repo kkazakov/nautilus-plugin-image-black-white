@@ -29,19 +29,19 @@ $(BUILD_DIR):
 	mkdir -p $@
 
 $(MODULE): src/black-white.c src/black-white.h src/black-white-extension.c | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -fPIC -shared \
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(LDFLAGS) -fPIC -shared \
 		$(EXTENSION_CFLAGS) -o $@ \
 		src/black-white.c src/black-white-extension.c \
 		$(EXTENSION_LIBS) -Wl,--no-undefined
 
 $(TEST_CONVERT): tests/test-black-white.c src/black-white.c src/black-white.h | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -Isrc \
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(LDFLAGS) -Isrc \
 		$(CORE_CFLAGS) -o $@ \
 		tests/test-black-white.c src/black-white.c \
 		$(CORE_LIBS)
 
 $(TEST_EXTENSION): tests/test-extension.c $(MODULE) | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) \
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(LDFLAGS) \
 		$(EXTENSION_CFLAGS) \
 		-DIMAGE_BLACK_WHITE_MODULE_PATH='"$(abspath $(MODULE))"' \
 		-o $@ tests/test-extension.c \

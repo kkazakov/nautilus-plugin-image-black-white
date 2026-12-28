@@ -1,0 +1,25 @@
+Source: nautilus-plugin-image-black-white
+Section: gnome
+Priority: optional
+Maintainer: Krasimir Kazakov <kkazakov@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               libgdk-pixbuf-2.0-dev,
+               libnautilus-extension-dev (>= 43~),
+               pkg-config
+Standards-Version: 4.6.2
+Homepage: https://github.com/kkazakov/nautilus-plugin-image-black-white
+Rules-Requires-Root: no
+
+Package: nautilus-plugin-image-black-white
+Architecture: any
+Depends: nautilus (>= 43~),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Convert to B/W context-menu extension for GNOME Files
+ A tiny native Nautilus extension that adds "Convert to B/W" to the
+ right-click menu of supported image files and saves a grayscale copy
+ next to each original as <filename>-bw.<fileext>.
+ .
+ It converts asynchronously, preserves alpha where supported, bakes
+ EXIF/TIFF orientation, replaces existing -bw outputs atomically, and
+ reports results through GNOME Files notifications.
